@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Detail - DramaWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="asset/style/styles.css">
+    <link rel="stylesheet" href="asset/style/movie-detail.css">
+    <script src="script/storage.js" defer></script>
+    <script src="script/icons.js" defer></script>
+    <script src="script/modal.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="asset/image/dramaweb.png" alt="DramaWeb Logo">
+                <span>DramaWeb</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Movie Detail Page Content -->
+    <div class="movie-detail-container">
+        <!-- Hero Section with Movie Poster -->
+        <section class="movie-hero">
+            <div class="movie-hero-backdrop">
+                <div class="backdrop-overlay"></div>
+            </div>
+            <div class="movie-hero-content">
+                <div class="movie-poster-large-detail">
+                    <img src="asset/movie_poster/movie1.png" alt="Movie Title" class="poster-image">
+                </div>
+                <div class="movie-hero-info">
+                    <h1>Movie Title</h1>
+                    <div class="movie-meta-detail">
+                        <span data-icon="Star">8.5/10</span>
+                        <span>•</span>
+                        <span>2024</span>
+                        <span>•</span>
+                        <span>Action, Drama</span>
+                        <span>•</span>
+                        <span>2h 15m</span>
+                        <span>•</span>
+                        <span>PG-13</span>
+                    </div>
+                    <p class="movie-description-detail">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </p>
+                    <div class="movie-actions">
+                        <button class="watch-now-btn" onclick="location.href='payment.html'">Watch Now - $0.50</button>
+                        <button class="trailer-btn" data-icon="Play">Watch Trailer</button>
+                        <button class="favorite-btn" data-icon="Heart">Add to Favorites</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movie Details Section -->
+        <section class="movie-details-section">
+            <div class="details-grid">
+                <div class="details-main">
+                    <h2>About</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    
+                    <h3>Cast</h3>
+                    <div class="cast-grid">
+                        <div class="cast-item">
+                            <div class="cast-avatar" data-icon="User"></div>
+                            <p>Actor Name 1</p>
+                        </div>
+                        <div class="cast-item">
+                            <div class="cast-avatar" data-icon="User"></div>
+                            <p>Actor Name 2</p>
+                        </div>
+                        <div class="cast-item">
+                            <div class="cast-avatar" data-icon="User"></div>
+                            <p>Actor Name 3</p>
+                        </div>
+                        <div class="cast-item">
+                            <div class="cast-avatar" data-icon="User"></div>
+                            <p>Actor Name 4</p>
+                        </div>
+                    </div>
+
+                    <h3>Director</h3>
+                    <p>Director Name</p>
+
+                    <h3>Genre</h3>
+                    <div class="genre-tags">
+                        <span class="genre-tag">Action</span>
+                        <span class="genre-tag">Drama</span>
+                        <span class="genre-tag">Thriller</span>
+                    </div>
+                </div>
+
+                <div class="details-sidebar">
+                    <div class="info-card">
+                        <h4>Movie Information</h4>
+                        <div class="info-item">
+                            <strong>Release Date:</strong>
+                            <span>January 15, 2024</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Duration:</strong>
+                            <span>2h 15m</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Rating:</strong>
+                            <span>PG-13</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Language:</strong>
+                            <span>English</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Subtitles:</strong>
+                            <span>Available</span>
+                        </div>
+                    </div>
+
+                    <div class="pricing-card">
+                        <h4>Pricing</h4>
+                        <div class="price-display">
+                            <span class="price-amount">$0.50</span>
+                            <span class="price-label">One-time payment</span>
+                        </div>
+                        <ul class="price-features">
+                            <li><span class="check-icon" data-icon="Check"></span> Full HD Quality</li>
+                            <li><span class="check-icon" data-icon="Check"></span> Watch Anytime</li>
+                            <li><span class="check-icon" data-icon="Check"></span> No Ads</li>
+                            <li><span class="check-icon" data-icon="Check"></span> Download Available</li>
+                        </ul>
+                        <button class="purchase-btn" onclick="location.href='payment.html'">Purchase Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Similar Movies Section -->
+        <section class="similar-movies-section">
+            <h2>Similar Movies</h2>
+            <div class="movie-grid">
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie2.png" alt="Similar Movie 1" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Similar Movie 1</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie3.png" alt="Similar Movie 2" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Similar Movie 2</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie4.png" alt="Similar Movie 3" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Similar Movie 3</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie1.png" alt="Similar Movie 4" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Similar Movie 4</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 DramaWeb. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const logo = document.querySelector('.logo[data-icon]');
+            if (logo) {
+                const iconName = logo.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                logo.innerHTML = '<span class="icon">' + iconSvg + '</span> ' + logo.textContent.trim();
+            }
+            
+            const rating = document.querySelector('.movie-meta-detail span[data-icon]');
+            if (rating) {
+                const iconName = rating.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                const text = rating.textContent.trim();
+                rating.innerHTML = '<span class="icon">' + iconSvg + '</span> ' + text;
+            }
+            
+            const trailerBtn = document.querySelector('.trailer-btn[data-icon]');
+            if (trailerBtn) {
+                const iconName = trailerBtn.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                const text = trailerBtn.textContent.trim();
+                trailerBtn.innerHTML = '<span class="icon">' + iconSvg + '</span> ' + text;
+            }
+            
+            const favoriteBtn = document.getElementById('favoriteBtn');
+            if (favoriteBtn) {
+                const iconName = favoriteBtn.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                const text = favoriteBtn.textContent.trim();
+                favoriteBtn.innerHTML = '<span class="icon">' + iconSvg + '</span> ' + text;
+                
+                // Check if user is logged in and if movie is favorited
+                if (UserStorage.isLoggedIn()) {
+                    const userId = UserStorage.getCurrentUser().id;
+                    const movieId = favoriteBtn.getAttribute('data-movie-id');
+                    
+                    // Get movie data
+                    const movieTitle = document.querySelector('.movie-hero-info h1')?.textContent || 'Movie Title';
+                    const moviePoster = document.querySelector('.poster-image')?.src || 'asset/movie_poster/movie1.png';
+                    
+                    if (FavoritesStorage.isFavorite(userId, movieId)) {
+                        favoriteBtn.innerHTML = '<span class="icon">' + renderIcon('Heart') + '</span> Remove from Favorites';
+                        favoriteBtn.classList.add('favorited');
+                    }
+                    
+                    // Toggle favorite
+                    favoriteBtn.addEventListener('click', function() {
+                        if (!UserStorage.isLoggedIn()) {
+                            Modal.warning('Please login to add favorites', 'Login Required', function() {
+                                window.location.href = 'login.html';
+                            });
+                            return;
+                        }
+                        
+                        if (FavoritesStorage.isFavorite(userId, movieId)) {
+                            FavoritesStorage.removeFavorite(userId, movieId);
+                            favoriteBtn.innerHTML = '<span class="icon">' + renderIcon('Heart') + '</span> Add to Favorites';
+                            favoriteBtn.classList.remove('favorited');
+                        } else {
+                            FavoritesStorage.addFavorite(userId, movieId, {
+                                title: movieTitle,
+                                poster: moviePoster,
+                                price: 0.50
+                            });
+                            favoriteBtn.innerHTML = '<span class="icon">' + renderIcon('Heart') + '</span> Remove from Favorites';
+                            favoriteBtn.classList.add('favorited');
+                        }
+                    });
+                } else {
+                    favoriteBtn.addEventListener('click', function() {
+                        Modal.warning('Please login to add favorites', 'Login Required', function() {
+                            window.location.href = 'login.html';
+                        });
+                    });
+                }
+            }
+            
+            const castAvatars = document.querySelectorAll('.cast-avatar[data-icon]');
+            castAvatars.forEach(avatar => {
+                const iconName = avatar.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                avatar.innerHTML = iconSvg;
+            });
+            
+            const checkIcons = document.querySelectorAll('.check-icon[data-icon]');
+            checkIcons.forEach(icon => {
+                const iconName = icon.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                icon.innerHTML = iconSvg;
+            });
+        });
+    </script>
+</body>
+</html>

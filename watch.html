@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Movie - DramaWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="asset/style/styles.css">
+    <link rel="stylesheet" href="asset/style/watch.css">
+    <script src="script/storage.js" defer></script>
+    <script src="script/icons.js" defer></script>
+    <script src="script/modal.js" defer></script>
+</head>
+<body class="watch-page">
+    <!-- Minimal Navigation -->
+    <nav class="watch-navbar">
+        <div class="watch-nav-container">
+            <button class="back-to-site-btn" onclick="location.href='index.html'">
+                <span class="icon" data-icon="ArrowLeft"></span>
+                <span>DramaWeb</span>
+            </button>
+            <div class="watch-nav-actions">
+                <button class="nav-action-btn" id="sidebarToggleBtn" data-icon="Settings" title="Settings"></button>
+                <button class="nav-action-btn" onclick="location.href='movie-detail.html'" data-icon="Info" title="Movie Details"></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Watch Container -->
+    <div class="watch-main-container">
+        <!-- Video Player - Left Side (Clean, No Overlay) -->
+        <div class="watch-player-section">
+            <div class="video-wrapper" id="videoWrapper">
+                <video id="moviePlayer" class="movie-player" poster="asset/movie_poster/movie1.png" controls>
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                    <source src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                
+                <!-- Loading Spinner -->
+                <div class="video-loading" id="videoLoading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collapsible Sidebar - All Settings -->
+        <div class="watch-sidebar" id="watchSidebar">
+            <div class="sidebar-header">
+                <div class="title-section">
+                    <h2 id="currentTitle">Movie Title</h2>
+                    <div class="episode-info" id="episodeInfo" style="display: none;">
+                        <span class="episode-badge">Episode <span id="currentEpisodeNum">1</span></span>
+                        <span class="episode-title" id="currentEpisodeTitle">Episode Title</span>
+                    </div>
+                </div>
+                <div class="movie-meta-mini">
+                    <span>8.5</span>
+                    <span data-icon="Star"></span>
+                    <span>•</span>
+                    <span>2024</span>
+                    <span>•</span>
+                    <span>Action</span>
+                    <span id="seriesInfo" style="display: none;">•</span>
+                    <span id="totalEpisodes" style="display: none;">12 Episodes</span>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Video Controls Section -->
+                <div class="sidebar-section video-controls-section">
+                    <h4>Player Controls</h4>
+                    <div class="controls-grid">
+                        <button class="control-btn" id="playPauseBtn" data-icon="Play" title="Play/Pause">
+                            <span class="icon"></span>
+                            <span>Play/Pause</span>
+                        </button>
+                        
+                        <div class="volume-control-wrapper">
+                            <button class="control-btn" id="volumeBtn" data-icon="Volume2" title="Volume">
+                                <span class="icon"></span>
+                            </button>
+                            <div class="volume-control" id="volumeControl">
+                                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="100">
+                                <span class="volume-percent" id="volumePercent">100%</span>
+                            </div>
+                        </div>
+                        
+                        <button class="control-btn" id="speedBtn" title="Playback Speed">
+                            <span class="icon" data-icon="Play"></span>
+                            <span>1x</span>
+                        </button>
+                        
+                        <button class="control-btn" id="subtitleBtn" title="Subtitles">
+                            <span class="icon" data-icon="Info"></span>
+                            <span>CC</span>
+                        </button>
+                        
+                        <button class="control-btn" id="fullscreenBtn" title="Fullscreen">
+                            <span class="icon" data-icon="Maximize"></span>
+                            <span>Fullscreen</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="progress-section">
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar" id="progressBar">
+                                <div class="progress-buffer" id="progressBuffer"></div>
+                                <div class="progress-filled" id="progressFilled"></div>
+                                <div class="progress-handle" id="progressHandle"></div>
+                            </div>
+                            <div class="time-info">
+                                <span id="currentTime">0:00</span>
+                                <span class="time-separator">/</span>
+                                <span id="totalTime">0:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Episodes Section -->
+                <div class="sidebar-section episodes-section" id="episodesSection">
+                    <div class="episodes-header">
+                        <h4>Episodes</h4>
+                        <span class="episodes-count" id="episodesCount">30 Episodes</span>
+                    </div>
+                    <div class="episodes-list" id="episodesList">
+                        <!-- Episodes will be dynamically generated -->
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h4>Details</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Title</span>
+                            <span class="info-value" id="detailTitle">Movie Title</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Type</span>
+                            <span class="info-value" id="detailType">Movie</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Genre</span>
+                            <span class="info-value">Action, Drama</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Duration</span>
+                            <span class="info-value" id="detailDuration">2h 15m</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Rating</span>
+                            <span class="info-value">8.5/10</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Year</span>
+                            <span class="info-value">2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h4>Quality</h4>
+                    <div class="quality-options">
+                        <button class="quality-option active" data-quality="720">HD 720p</button>
+                        <button class="quality-option" data-quality="1080">Full HD 1080p</button>
+                        <button class="quality-option" data-quality="2160">4K Ultra HD</button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h4>Subtitles</h4>
+                    <select class="subtitle-select" id="subtitleSelect">
+                        <option value="off">Off</option>
+                        <option value="en">English</option>
+                        <option value="kh">Khmer</option>
+                        <option value="th">Thai</option>
+                    </select>
+                </div>
+
+                <div class="sidebar-section">
+                    <h4>Playback Speed</h4>
+                    <div class="speed-options">
+                        <button class="speed-option" data-speed="0.5">0.5x</button>
+                        <button class="speed-option" data-speed="0.75">0.75x</button>
+                        <button class="speed-option active" data-speed="1">1x</button>
+                        <button class="speed-option" data-speed="1.25">1.25x</button>
+                        <button class="speed-option" data-speed="1.5">1.5x</button>
+                        <button class="speed-option" data-speed="2">2x</button>
+                    </div>
+                </div>
+
+                <!-- Episode Navigation (for series) -->
+                <div class="sidebar-section episode-nav-section" id="episodeNavSection" style="display: none;">
+                    <div class="episode-nav-buttons">
+                        <button class="episode-nav-btn" id="prevEpisodeBtn" onclick="navigateEpisode(-1)">
+                            <span class="icon" data-icon="ArrowLeft"></span>
+                            <span>Previous</span>
+                        </button>
+                        <button class="episode-nav-btn" id="nextEpisodeBtn" onclick="navigateEpisode(1)">
+                            <span>Next</span>
+                            <span class="icon" data-icon="ArrowRight"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h4>Actions</h4>
+                    <div class="action-buttons">
+                        <button class="action-button" onclick="location.href='movie-detail.html'">
+                            <span class="icon" data-icon="Info"></span>
+                            <span>View Details</span>
+                        </button>
+                        <button class="action-button" id="favoriteBtn">
+                            <span class="icon" data-icon="Heart"></span>
+                            <span>Add to Favorites</span>
+                        </button>
+                        <button class="action-button" id="downloadBtn">
+                            <span class="icon" data-icon="Download"></span>
+                            <span>Download</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.getElementById('moviePlayer');
+            const videoWrapper = document.getElementById('videoWrapper');
+            const videoLoading = document.getElementById('videoLoading');
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const volumeBtn = document.getElementById('volumeBtn');
+            const volumeSlider = document.getElementById('volumeSlider');
+            const volumePercent = document.getElementById('volumePercent');
+            const volumeControl = document.getElementById('volumeControl');
+            const progressBar = document.getElementById('progressBar');
+            const progressFilled = document.getElementById('progressFilled');
+            const progressHandle = document.getElementById('progressHandle');
+            const progressBuffer = document.getElementById('progressBuffer');
+            const currentTimeSpan = document.getElementById('currentTime');
+            const totalTimeSpan = document.getElementById('totalTime');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            const watchSidebar = document.getElementById('watchSidebar');
+            const speedBtn = document.getElementById('speedBtn');
+            const subtitleBtn = document.getElementById('subtitleBtn');
+            const qualityOptions = document.querySelectorAll('.quality-option');
+            const speedOptions = document.querySelectorAll('.speed-option');
+            
+            let isPlaying = false;
+            let currentSpeed = 1;
+            
+            // Episode management - Always show 30 episodes
+            const urlParams = new URLSearchParams(window.location.search);
+            const movieId = urlParams.get('movie') || 'movie1';
+            let currentEpisode = parseInt(urlParams.get('episode')) || 1;
+            const totalEpisodes = 30;
+            
+            // Check if user is logged in
+            if (!UserStorage.isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const currentUser = UserStorage.getCurrentUser();
+            const userId = currentUser.id;
+            
+            // Check if movie is purchased
+            if (!PurchasesStorage.hasPurchased(userId, movieId)) {
+                if (typeof Modal !== 'undefined') {
+                    Modal.warning('You must purchase this movie to watch it.', 'Purchase Required', function() {
+                        window.location.href = `movie-detail.html?id=${movieId}`;
+                    });
+                } else {
+                    alert('You must purchase this movie to watch it.');
+                    window.location.href = `movie-detail.html?id=${movieId}`;
+                }
+                return;
+            }
+
+            // Generate 30 episodes
+            const episodes = [];
+            const userHistory = WatchHistoryStorage.getUserHistory(userId);
+            
+            for (let i = 1; i <= totalEpisodes; i++) {
+                // Get watch history for this episode
+                const historyKey = `${movieId}_ep${i}`;
+                let progress = 0;
+                let watched = false;
+                
+                // Find history entry for this episode
+                const historyEntry = userHistory.find(h => h.movieId === historyKey);
+                if (historyEntry) {
+                    progress = historyEntry.progress || 0;
+                    watched = progress >= 90; // Consider watched if 90%+ complete
+                }
+                
+                episodes.push({
+                    number: i,
+                    title: `Episode ${i}: The Journey Continues`,
+                    duration: '45m',
+                    description: `In this episode, we explore the continuing story...`,
+                    thumbnail: `asset/movie_poster/movie${((i - 1) % 6) + 1}.png`,
+                    watched: watched,
+                    progress: progress
+                });
+            }
+            
+            // Update UI to show episodes
+            document.getElementById('episodesCount').textContent = `${totalEpisodes} Episodes`;
+            document.getElementById('episodeNavSection').style.display = 'block';
+            document.getElementById('episodeInfo').style.display = 'flex';
+            document.getElementById('seriesInfo').style.display = 'inline';
+            document.getElementById('totalEpisodes').style.display = 'inline';
+            document.getElementById('totalEpisodes').textContent = `${totalEpisodes} Episodes`;
+            document.getElementById('detailType').textContent = 'TV Series';
+            document.getElementById('detailDuration').textContent = `${totalEpisodes} Episodes`;
+            
+            // Render episodes
+            renderEpisodes(episodes, currentEpisode);
+            updateEpisodeInfo(episodes[currentEpisode - 1], currentEpisode);
+            
+            // Update navigation buttons
+            const prevBtn = document.getElementById('prevEpisodeBtn');
+            const nextBtn = document.getElementById('nextEpisodeBtn');
+            if (prevBtn) prevBtn.disabled = currentEpisode === 1;
+            if (nextBtn) nextBtn.disabled = currentEpisode === totalEpisodes;
+
+            // Render icons
+            function renderIcons() {
+                document.querySelectorAll('[data-icon]').forEach(el => {
+                    const iconName = el.getAttribute('data-icon');
+                    const iconSvg = renderIcon(iconName);
+                    if (el.classList.contains('icon')) {
+                        el.innerHTML = iconSvg;
+                    } else {
+                        const iconSpan = el.querySelector('.icon');
+                        if (iconSpan) {
+                            iconSpan.innerHTML = iconSvg;
+                        } else {
+                            // If no icon span exists, create one
+                            const span = document.createElement('span');
+                            span.className = 'icon';
+                            span.innerHTML = iconSvg;
+                            el.insertBefore(span, el.firstChild);
+                        }
+                    }
+                });
+            }
+            renderIcons();
+
+            // Format time
+            function formatTime(seconds) {
+                if (!isFinite(seconds)) return '0:00';
+                const hrs = Math.floor(seconds / 3600);
+                const mins = Math.floor((seconds % 3600) / 60);
+                const secs = Math.floor(seconds % 60);
+                if (hrs > 0) {
+                    return `${hrs}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                }
+                return `${mins}:${secs.toString().padStart(2, '0')}`;
+            }
+
+            // Update time and progress
+            function updateProgress() {
+                if (!video.duration) return;
+                const progress = (video.currentTime / video.duration) * 100;
+                progressFilled.style.width = progress + '%';
+                progressHandle.style.left = progress + '%';
+                
+                currentTimeSpan.textContent = formatTime(video.currentTime);
+                totalTimeSpan.textContent = formatTime(video.duration);
+                
+                // Save watch progress to history
+                if (UserStorage.isLoggedIn()) {
+                    const historyKey = `${movieId}_ep${currentEpisode}`;
+                    const movieData = {
+                        id: historyKey,
+                        title: `Episode ${currentEpisode}`,
+                        poster: `asset/movie_poster/movie${((currentEpisode - 1) % 6) + 1}.png`
+                    };
+                    WatchHistoryStorage.addToHistory(userId, historyKey, movieData, progress);
+                }
+            }
+
+            // Update buffer
+            function updateBuffer() {
+                if (video.buffered.length > 0 && video.duration) {
+                    const bufferedEnd = video.buffered.end(video.buffered.length - 1);
+                    const bufferedPercent = (bufferedEnd / video.duration) * 100;
+                    progressBuffer.style.width = bufferedPercent + '%';
+                }
+            }
+
+            // Play/Pause
+            function togglePlayPause() {
+                if (video.paused) {
+                    video.play();
+                    isPlaying = true;
+                    playPauseBtn.innerHTML = '<span class="icon">' + renderIcon('Pause') + '</span><span>Pause</span>';
+                } else {
+                    video.pause();
+                    isPlaying = false;
+                    playPauseBtn.innerHTML = '<span class="icon">' + renderIcon('Play') + '</span><span>Play</span>';
+                }
+            }
+
+            playPauseBtn.addEventListener('click', togglePlayPause);
+            video.addEventListener('click', togglePlayPause);
+
+            // Volume control
+            volumeSlider.addEventListener('input', function() {
+                video.volume = this.value / 100;
+                volumePercent.textContent = Math.round(this.value) + '%';
+                updateVolumeIcon();
+            });
+
+            volumeBtn.addEventListener('click', function() {
+                if (video.volume > 0) {
+                    video.volume = 0;
+                    volumeSlider.value = 0;
+                    volumePercent.textContent = '0%';
+                } else {
+                    video.volume = 1;
+                    volumeSlider.value = 100;
+                    volumePercent.textContent = '100%';
+                }
+                updateVolumeIcon();
+            });
+
+            function updateVolumeIcon() {
+                const iconSpan = volumeBtn.querySelector('.icon');
+                if (iconSpan) {
+                    if (video.volume === 0) {
+                        iconSpan.innerHTML = renderIcon('VolumeX');
+                    } else if (video.volume < 0.5) {
+                        iconSpan.innerHTML = renderIcon('Volume1');
+                    } else {
+                        iconSpan.innerHTML = renderIcon('Volume2');
+                    }
+                }
+            }
+
+            // Progress bar
+            let isDragging = false;
+            progressBar.addEventListener('mousedown', function(e) {
+                isDragging = true;
+                const rect = this.getBoundingClientRect();
+                const percent = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                video.currentTime = percent * video.duration;
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (isDragging) {
+                    const rect = progressBar.getBoundingClientRect();
+                    const percent = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                    video.currentTime = percent * video.duration;
+                }
+            });
+
+            document.addEventListener('mouseup', () => isDragging = false);
+
+            // Fullscreen
+            function toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    videoWrapper.requestFullscreen().catch(err => console.log(err));
+                } else {
+                    document.exitFullscreen();
+                }
+            }
+            fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+            // Controls are now in sidebar, no overlay needed
+
+            // Video events
+            video.addEventListener('timeupdate', updateProgress);
+            video.addEventListener('progress', updateBuffer);
+            video.addEventListener('loadedmetadata', () => {
+                updateProgress();
+                videoLoading.style.display = 'none';
+            });
+            video.addEventListener('waiting', () => videoLoading.style.display = 'flex');
+            video.addEventListener('playing', () => videoLoading.style.display = 'none');
+            video.addEventListener('play', () => {
+                isPlaying = true;
+                playPauseBtn.innerHTML = '<span class="icon">' + renderIcon('Pause') + '</span><span>Pause</span>';
+            });
+            video.addEventListener('pause', () => {
+                isPlaying = false;
+                playPauseBtn.innerHTML = '<span class="icon">' + renderIcon('Play') + '</span><span>Play</span>';
+            });
+
+            // Remove sidebar toggle functionality - sidebar is always visible now
+            // sidebarToggleBtn can be removed or repurposed
+
+            // Quality options
+            qualityOptions.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    qualityOptions.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const qualityText = this.textContent.split(' ')[0];
+                    const qualityBtn = document.getElementById('qualityToggleBtn');
+                    qualityBtn.innerHTML = '<span class="icon">' + renderIcon('Settings') + '</span><span>' + qualityText + '</span>';
+                });
+            });
+
+            // Speed options
+            speedOptions.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    speedOptions.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentSpeed = parseFloat(this.dataset.speed);
+                    video.playbackRate = currentSpeed;
+                    const speedBtnText = speedBtn.querySelector('span:not(.icon)');
+                    if (speedBtnText) {
+                        speedBtnText.textContent = currentSpeed + 'x';
+                    } else {
+                        speedBtn.innerHTML = '<span class="icon">' + renderIcon('Play') + '</span><span>' + currentSpeed + 'x</span>';
+                    }
+                });
+            });
+
+            // Speed button - scroll to speed section
+            speedBtn.addEventListener('click', () => {
+                setTimeout(() => {
+                    const speedSection = document.querySelector('.speed-options')?.closest('.sidebar-section');
+                    if (speedSection) {
+                        speedSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 100);
+            });
+
+            // Subtitle button - scroll to subtitle section
+            subtitleBtn.addEventListener('click', () => {
+                setTimeout(() => {
+                    const subtitleSection = document.querySelector('.subtitle-select')?.closest('.sidebar-section');
+                    if (subtitleSection) {
+                        subtitleSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 100);
+            });
+            
+            // Render episodes list
+            function renderEpisodes(episodes, currentEpisode) {
+                const episodesList = document.getElementById('episodesList');
+                if (!episodesList) return;
+                
+                episodesList.innerHTML = episodes.map((ep, index) => {
+                    const isCurrent = (index + 1) === currentEpisode;
+                    const isWatched = ep.watched;
+                    const progress = ep.progress || 0;
+                    
+                    return `
+                        <div class="episode-item ${isCurrent ? 'active' : ''} ${isWatched ? 'watched' : ''}" 
+                             data-episode="${ep.number}" 
+                             onclick="loadEpisode(${ep.number})">
+                            <div class="episode-thumbnail">
+                                <img src="${ep.thumbnail}" alt="Episode ${ep.number}">
+                                <div class="episode-overlay">
+                                    ${isWatched ? '<span class="watched-badge" data-icon="Check">Watched</span>' : ''}
+                                    ${isCurrent ? '<span class="playing-badge">Playing</span>' : ''}
+                                    <div class="episode-play-icon" data-icon="Play"></div>
+                                </div>
+                                ${progress > 0 && progress < 100 ? `<div class="episode-progress-bar"><div class="episode-progress-filled" style="width: ${progress}%"></div></div>` : ''}
+                            </div>
+                            <div class="episode-content">
+                                <div class="episode-number">Episode ${ep.number}</div>
+                                <div class="episode-title-text">${ep.title}</div>
+                                <div class="episode-meta">
+                                    <span class="episode-duration">${ep.duration}</span>
+                                    ${progress > 0 && progress < 100 ? `<span class="episode-progress-text">${Math.round(progress)}% watched</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                // Render icons for episode items
+                setTimeout(() => {
+                    renderIcons();
+                }, 100);
+            }
+            
+            // Update episode info in top bar
+            function updateEpisodeInfo(episode, episodeNum) {
+                if (!episode) return;
+                
+                document.getElementById('currentEpisodeNum').textContent = episodeNum;
+                document.getElementById('currentEpisodeTitle').textContent = episode.title;
+                document.getElementById('detailDuration').textContent = episode.duration;
+                document.getElementById('currentTitle').textContent = `Episode ${episodeNum}`;
+            }
+            
+            // Load episode function (global for onclick)
+            window.loadEpisode = function(episodeNumber) {
+                const newUrl = `${window.location.pathname}?movie=${movieId}&episode=${episodeNumber}`;
+                window.location.href = newUrl;
+            };
+            
+            // Previous/Next episode navigation (global for onclick)
+            window.navigateEpisode = function(direction) {
+                let newEpisode = currentEpisode + direction;
+                if (newEpisode < 1) newEpisode = totalEpisodes;
+                if (newEpisode > totalEpisodes) newEpisode = 1;
+                
+                window.loadEpisode(newEpisode);
+            };
+            
+            // Keyboard controls
+            document.addEventListener('keydown', function(e) {
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+                
+                switch(e.key) {
+                    case ' ':
+                        e.preventDefault();
+                        togglePlayPause();
+                        break;
+                    case 'ArrowLeft':
+                        e.preventDefault();
+                        video.currentTime -= 10;
+                        break;
+                    case 'ArrowRight':
+                        e.preventDefault();
+                        video.currentTime += 10;
+                        break;
+                    case 'ArrowUp':
+                        e.preventDefault();
+                        video.volume = Math.min(1, video.volume + 0.1);
+                        volumeSlider.value = video.volume * 100;
+                        volumePercent.textContent = Math.round(video.volume * 100) + '%';
+                        updateVolumeIcon();
+                        break;
+                    case 'ArrowDown':
+                        e.preventDefault();
+                        video.volume = Math.max(0, video.volume - 0.1);
+                        volumeSlider.value = video.volume * 100;
+                        volumePercent.textContent = Math.round(video.volume * 100) + '%';
+                        updateVolumeIcon();
+                        break;
+                    case 'f':
+                        e.preventDefault();
+                        toggleFullscreen();
+                        break;
+                    case 'm':
+                        e.preventDefault();
+                        video.muted = !video.muted;
+                        break;
+                    case 'n':
+                        e.preventDefault();
+                        if (isSeries) navigateEpisode(1); // Next episode
+                        break;
+                    case 'p':
+                        e.preventDefault();
+                        if (isSeries) navigateEpisode(-1); // Previous episode
+                        break;
+                }
+            });
+            
+            // Initialize all buttons with icons after rendering
+            setTimeout(() => {
+                renderIcons(); // Re-render to ensure all icons are loaded
+            }, 100);
+        });
+    </script>
+</body>
+</html>

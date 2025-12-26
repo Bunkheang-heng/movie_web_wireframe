@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DramaWeb - Watch Premium Movies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="asset/style/styles.css">
+    <script src="script/storage.js" defer></script>
+    <script src="script/icons.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span>DramaWeb</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li id="loginNavItem"><a href="login.html" class="nav-link">Login</a></li>
+                <li id="profileNavItem" style="display: none;"><a href="profile.html" class="nav-link">Profile</a></li>
+                <li id="logoutNavItem" style="display: none;"><a href="#" class="nav-link" id="logoutLink">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page Content -->
+    <div class="container">
+        <header class="hero-section">
+            <h1>Welcome to DramaWeb</h1>
+            <p>Watch premium movies for just $0.50</p>
+        </header>
+
+        <!-- Search Bar -->
+        <section class="search-section">
+            <div class="search-box">
+                <input type="text" placeholder="Search movies..." class="search-input">
+                <button class="search-btn" data-icon="Search"></button>
+            </div>
+        </section>
+
+        <!-- Featured Movie -->
+        <section class="featured-section">
+            <h2>Featured Movie</h2>
+            <div class="featured-movie">
+                <div class="movie-poster-large">
+                    <img src="asset/movie_poster/movie1.png" alt="Featured Movie" class="poster-image">
+                    <button class="play-btn" data-icon="Play">Play</button>
+                </div>
+                <div class="featured-info">
+                    <h3>Movie Title</h3>
+                    <p class="movie-meta">Action • 2024 • 2h 15m</p>
+                    <p class="movie-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    <div class="movie-rating" data-icon="Star">8.5/10</div>
+                    <button class="watch-btn" onclick="location.href='movie-detail.html'">Watch Now - $0.50</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movie Categories -->
+        <section class="categories-section">
+            <h2>Trending Now</h2>
+            <div class="movie-grid">
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie1.png" alt="Movie Title 1" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Movie Title 1</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie2.png" alt="Movie Title 2" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Movie Title 2</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie3.png" alt="Movie Title 3" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Movie Title 3</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie4.png" alt="Movie Title 4" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Movie Title 4</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie1.png" alt="Movie Title 5" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Movie Title 5</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie2.png" alt="Movie Title 6" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Movie Title 6</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <h2>Action Movies</h2>
+            <div class="movie-grid">
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie3.png" alt="Action Movie 1" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Action Movie 1</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie4.png" alt="Action Movie 2" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Action Movie 2</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie1.png" alt="Action Movie 3" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Action Movie 3</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <h2>Drama Movies</h2>
+            <div class="movie-grid">
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie2.png" alt="Drama Movie 1" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Drama Movie 1</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie3.png" alt="Drama Movie 2" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Drama Movie 2</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+                <div class="movie-card" onclick="location.href='movie-detail.html'">
+                    <img src="asset/movie_poster/movie4.png" alt="Drama Movie 3" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>Drama Movie 3</h4>
+                        <p class="movie-price">$0.50</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 DramaWeb. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Replace icon placeholders with actual icons
+        document.addEventListener('DOMContentLoaded', function() {
+            // Replace search button icon
+            const searchBtn = document.querySelector('.search-btn[data-icon]');
+            if (searchBtn) {
+                const iconName = searchBtn.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                searchBtn.innerHTML = '<span class="icon">' + iconSvg + '</span>';
+            }
+            
+            // Replace play button icon
+            const playBtn = document.querySelector('.play-btn[data-icon]');
+            if (playBtn) {
+                const iconName = playBtn.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                const text = playBtn.textContent.trim();
+                playBtn.innerHTML = '<span class="icon">' + iconSvg + '</span> ' + text;
+            }
+            
+            // Replace rating icon
+            const rating = document.querySelector('.movie-rating[data-icon]');
+            if (rating) {
+                const iconName = rating.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                const text = rating.textContent.trim();
+                rating.innerHTML = '<span class="icon">' + iconSvg + '</span> ' + text;
+            }
+            
+            // Update navigation based on login status
+            updateNavigation();
+            
+            // Logout handler
+            const logoutLink = document.getElementById('logoutLink');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    UserStorage.logout();
+                    updateNavigation();
+                    window.location.reload();
+                });
+            }
+        });
+        
+        function updateNavigation() {
+            const loginNavItem = document.getElementById('loginNavItem');
+            const profileNavItem = document.getElementById('profileNavItem');
+            const logoutNavItem = document.getElementById('logoutNavItem');
+            
+            if (UserStorage.isLoggedIn()) {
+                if (loginNavItem) loginNavItem.style.display = 'none';
+                if (profileNavItem) profileNavItem.style.display = 'block';
+                if (logoutNavItem) logoutNavItem.style.display = 'block';
+            } else {
+                if (loginNavItem) loginNavItem.style.display = 'block';
+                if (profileNavItem) profileNavItem.style.display = 'none';
+                if (logoutNavItem) logoutNavItem.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

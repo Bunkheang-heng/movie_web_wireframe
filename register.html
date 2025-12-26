@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - DramaWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="asset/style/styles.css">
+    <script src="script/storage.js" defer></script>
+    <script src="script/icons.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span>DramaWeb</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Register Page Content -->
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Join DramaWeb and start watching</p>
+            </div>
+
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="terms" required>
+                        <span>I agree to the <a href="#">Terms & Conditions</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-btn">Create Account</button>
+                <div id="registerMessage" class="auth-message" style="display: none; margin-top: 1rem; padding: 0.75rem; border-radius: 8px; text-align: center;"></div>
+            </form>
+
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <div class="social-login">
+                <button class="social-btn google-btn">
+                    <span class="social-icon" data-icon="Google"></span> Continue with Google
+                </button>
+                <button class="social-btn facebook-btn">
+                    <span class="social-icon" data-icon="Facebook"></span> Continue with Facebook
+                </button>
+            </div>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 DramaWeb. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const logo = document.querySelector('.logo[data-icon]');
+            if (logo) {
+                const iconName = logo.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                logo.innerHTML = '<span class="icon">' + iconSvg + '</span> ' + logo.textContent.trim();
+            }
+            
+            const socialIcons = document.querySelectorAll('.social-icon[data-icon]');
+            socialIcons.forEach(icon => {
+                const iconName = icon.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                icon.innerHTML = iconSvg;
+            });
+
+            // Registration form handler
+            const registerForm = document.querySelector('.auth-form');
+            const messageDiv = document.getElementById('registerMessage');
+            
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const fullname = document.getElementById('fullname').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                const terms = document.querySelector('input[name="terms"]').checked;
+                
+                // Validation
+                if (!fullname || !email || !password || !confirmPassword) {
+                    showMessage('Please fill in all fields', 'error');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showMessage('Passwords do not match', 'error');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    showMessage('Password must be at least 6 characters', 'error');
+                    return;
+                }
+                
+                if (!terms) {
+                    showMessage('Please agree to the Terms & Conditions', 'error');
+                    return;
+                }
+                
+                // Register user
+                const result = UserStorage.register(email, password, fullname);
+                
+                if (result.success) {
+                    showMessage('Account created successfully! Redirecting...', 'success');
+                    // Auto login after registration
+                    UserStorage.login(email, password);
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            });
+            
+            function showMessage(message, type) {
+                messageDiv.textContent = message;
+                messageDiv.style.display = 'block';
+                messageDiv.style.backgroundColor = type === 'success' ? '#4CAF50' : '#f44336';
+                messageDiv.style.color = '#ffffff';
+                
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

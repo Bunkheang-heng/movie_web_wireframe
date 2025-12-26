@@ -1,0 +1,79 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Saira', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #FFD700 0%, #FFD700 50%, #FFFEF0 50%, #FFFEF0 100%);
+    background-attachment: fixed;
+    color: #000000;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Film Strip Decorative Elements */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="20"><rect width="100" height="20" fill="none"/><circle cx="10" cy="10" r="2" fill="%23ffffff" opacity="0.1"/><circle cx="30" cy="10" r="2" fill="%23ffffff" opacity="0.1"/><circle cx="50" cy="10" r="2" fill="%23ffffff" opacity="0.1"/><circle cx="70" cy="10" r="2" fill="%23ffffff" opacity="0.1"/><circle cx="90" cy="10" r="2" fill="%23ffffff" opacity="0.1"/></svg>');
+    background-repeat: repeat;
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Container */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Icon Styles */
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+}
+
+.icon svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+}
+
+.logo .icon svg {
+    width: 1.5em;
+    height: 1.5em;
+    margin-right: 0.5rem;
+}
+
+.social-icon svg,
+.method-icon svg,
+.security-icon svg {
+    width: 1.2em;
+    height: 1.2em;
+    margin-right: 0.5rem;
+}
+
+.check-icon svg {
+    width: 1em;
+    height: 1em;
+    margin-right: 0.5rem;
+    color: #4caf50;
+}
+

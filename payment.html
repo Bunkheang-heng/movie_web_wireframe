@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - DramaWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="asset/style/styles.css">
+    <script src="script/storage.js" defer></script>
+    <script src="script/icons.js" defer></script>
+    <script src="script/modal.js" defer></script>
+    <script src="script/script.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="asset/image/dramaweb.png" alt="DramaWeb Logo">
+                <span>DramaWeb</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Payment Page Content -->
+    <div class="payment-page-wrapper">
+        <div class="payment-split-layout">
+            <!-- Left Side - Order Summary (Yellow Background) -->
+            <div class="payment-left-section">
+                <div class="order-summary-card">
+                    <div class="order-header">
+                        <h2>Order Summary</h2>
+                        <div class="order-badge">1 Item</div>
+                    </div>
+                    
+                    <div class="order-item-card">
+                        <div class="order-poster-wrapper">
+                            <img src="asset/movie_poster/movie1.png" alt="Movie Title" class="order-poster">
+                            <div class="poster-overlay"></div>
+                        </div>
+                        <div class="order-info">
+                            <h3>Movie Title</h3>
+                            <div class="order-meta-tags">
+                                <span class="meta-tag">Action</span>
+                                <span class="meta-tag">2024</span>
+                                <span class="meta-tag">2h 15m</span>
+                            </div>
+                            <div class="order-price-display">
+                                <span class="price-label">Price</span>
+                                <span class="price-value">$0.50</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-summary-section">
+                        <div class="summary-row">
+                            <span class="summary-label">Subtotal</span>
+                            <span class="summary-value">$0.50</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Tax</span>
+                            <span class="summary-value">$0.00</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total-row">
+                            <span class="summary-label">Total</span>
+                            <span class="summary-value total-value">$0.50</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Payment Details (Dark Gray Background) -->
+            <div class="payment-right-section">
+                <div class="payment-details-content">
+                    <h2>Payment Details</h2>
+                    
+                    <form class="payment-form">
+                        <!-- Payment Method Selection -->
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <div class="payment-methods">
+                                <label class="payment-method-card selected">
+                                    <input type="radio" name="payment-method" value="khqr" checked>
+                                    <div class="method-content">
+                                        <span class="method-icon" data-icon="QrCode"></span>
+                                        <span>KHQR Payment</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- KHQR Payment Section -->
+                        <div class="khqr-section">
+                            <div class="khqr-info">
+                                <h3>Scan QR Code to Pay</h3>
+                                <p>Use your mobile banking app to scan the QR code below</p>
+                            </div>
+                            
+                            <div class="qr-code-container">
+                                <img src="asset/image/payment.png" alt="BAKONG QR Code" class="qr-code-image">
+                                <p class="qr-instruction">Scan with your mobile banking app</p>
+                            </div>
+
+                            <div class="khqr-amount-display">
+                                <span class="amount-label">Amount to Pay:</span>
+                                <span class="amount-value">$0.50</span>
+                            </div>
+                        </div>
+
+                        <!-- Payment Actions -->
+                        <div class="payment-actions">
+                            <button type="button" class="cancel-btn" onclick="location.href='movie-detail.html'">Cancel</button>
+                            <button type="button" class="pay-btn" id="payBtn">I've Paid - Continue</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 DramaWeb. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            if (!UserStorage.isLoggedIn()) {
+                Modal.warning('Please login to make a purchase', 'Login Required', function() {
+                    window.location.href = 'login.html';
+                });
+                return;
+            }
+            
+            // Replace icon placeholders with actual icons
+            const methodIcon = document.querySelector('.method-icon[data-icon]');
+            if (methodIcon) {
+                const iconName = methodIcon.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                methodIcon.innerHTML = iconSvg;
+            }
+            
+            // Get movie data from URL or default
+            const urlParams = new URLSearchParams(window.location.search);
+            const movieId = urlParams.get('movie') || 'movie1';
+            
+            // Get movie data (in a real app, this would come from an API)
+            const movieData = {
+                id: movieId,
+                title: document.querySelector('.order-info h3')?.textContent || 'Movie Title',
+                poster: document.querySelector('.order-poster')?.src || 'asset/movie_poster/movie1.png',
+                price: 0.50
+            };
+            
+            // Handle payment completion
+            const payBtn = document.getElementById('payBtn');
+            if (payBtn) {
+                payBtn.addEventListener('click', function() {
+                    const userId = UserStorage.getCurrentUser().id;
+                    
+                    // Check if already purchased
+                    if (PurchasesStorage.isPurchased(userId, movieId)) {
+                        Modal.info('You have already purchased this movie! Redirecting to watch page...', 'Already Purchased', function() {
+                            window.location.href = 'watch.html?movie=' + movieId;
+                        });
+                        return;
+                    }
+                    
+                    // Save purchase
+                    PurchasesStorage.addPurchase(userId, movieId, movieData, 0.50);
+                    
+                    // Redirect to watch page
+                    window.location.href = 'watch.html?movie=' + movieId;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

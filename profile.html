@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - DramaWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="asset/style/styles.css">
+    <script src="script/storage.js" defer></script>
+    <script src="script/icons.js" defer></script>
+    <script src="script/modal.js" defer></script>
+    <script src="script/script.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span>DramaWeb</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="profile.html" class="nav-link active">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Profile Page Content -->
+    <div class="profile-container">
+        <!-- Profile Header -->
+        <section class="profile-header">
+            <div class="profile-avatar-section">
+                <div class="profile-avatar-large" data-icon="User"></div>
+                <button class="edit-avatar-btn">Edit Photo</button>
+            </div>
+            <div class="profile-info-header">
+                <h1>John Doe</h1>
+                <p class="profile-email">john.doe@example.com</p>
+                <p class="profile-member-since">Member since January 2024</p>
+                <button class="edit-profile-btn">Edit Profile</button>
+            </div>
+        </section>
+
+        <!-- Profile Content -->
+        <div class="profile-content">
+            <!-- Sidebar Navigation -->
+            <aside class="profile-sidebar">
+                <nav class="profile-nav">
+                    <a href="#account" class="profile-nav-link active">Account Settings</a>
+                    <a href="#purchases" class="profile-nav-link">My Purchases</a>
+                    <a href="#favorites" class="profile-nav-link">Favorites</a>
+                    <a href="#watchlist" class="profile-nav-link">Watchlist</a>
+                    <a href="#payment" class="profile-nav-link">Payment Methods</a>
+                    <a href="#history" class="profile-nav-link">Watch History</a>
+                    <a href="#settings" class="profile-nav-link">Settings</a>
+                </nav>
+            </aside>
+
+            <!-- Main Profile Content -->
+            <main class="profile-main">
+                <!-- Account Settings Tab -->
+                <section id="account" class="profile-section active">
+                    <h2>Account Settings</h2>
+                    <form class="profile-form">
+                        <div class="form-group">
+                            <label for="fullname">Full Name</label>
+                            <input type="text" id="fullname" name="fullname" value="John Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" value="john.doe@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" value="+1 (555) 123-4567">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="birthdate">Date of Birth</label>
+                            <input type="date" id="birthdate" name="birthdate" value="1990-01-01">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="male" checked>
+                                    <span>Male</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="female">
+                                    <span>Female</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="other">
+                                    <span>Other</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="save-btn">Save Changes</button>
+                            <button type="button" class="cancel-btn">Cancel</button>
+                        </div>
+                    </form>
+
+                    <div class="password-section">
+                        <h3>Change Password</h3>
+                        <form class="profile-form">
+                            <div class="form-group">
+                                <label for="current-password">Current Password</label>
+                                <input type="password" id="current-password" name="current-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">New Password</label>
+                                <input type="password" id="new-password" name="new-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-new-password">Confirm New Password</label>
+                                <input type="password" id="confirm-new-password" name="confirm-new-password" required>
+                            </div>
+                            <button type="submit" class="save-btn">Update Password</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- My Purchases Tab -->
+                <section id="purchases" class="profile-section">
+                    <h2>My Purchases</h2>
+                    <div class="purchases-list">
+                        <div class="purchase-item">
+                            <img src="asset/movie_poster/movie1.png" alt="Movie Title 1" class="purchase-poster">
+                            <div class="purchase-info">
+                                <h4>Movie Title 1</h4>
+                                <p>Purchased on: January 15, 2024</p>
+                                <p>Amount: $0.50</p>
+                            </div>
+                            <div class="purchase-actions">
+                                <button class="watch-btn-small">Watch</button>
+                                <button class="download-btn">Download</button>
+                            </div>
+                        </div>
+                        <div class="purchase-item">
+                            <img src="asset/movie_poster/movie2.png" alt="Movie Title 2" class="purchase-poster">
+                            <div class="purchase-info">
+                                <h4>Movie Title 2</h4>
+                                <p>Purchased on: January 10, 2024</p>
+                                <p>Amount: $0.50</p>
+                            </div>
+                            <div class="purchase-actions">
+                                <button class="watch-btn-small">Watch</button>
+                                <button class="download-btn">Download</button>
+                            </div>
+                        </div>
+                        <div class="purchase-item">
+                            <img src="asset/movie_poster/movie3.png" alt="Movie Title 3" class="purchase-poster">
+                            <div class="purchase-info">
+                                <h4>Movie Title 3</h4>
+                                <p>Purchased on: January 5, 2024</p>
+                                <p>Amount: $0.50</p>
+                            </div>
+                            <div class="purchase-actions">
+                                <button class="watch-btn-small">Watch</button>
+                                <button class="download-btn">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Favorites Tab -->
+                <section id="favorites" class="profile-section">
+                    <h2>My Favorites</h2>
+                    <div class="movie-grid">
+                        <div class="movie-card" onclick="location.href='movie-detail.html'">
+                            <img src="asset/movie_poster/movie1.png" alt="Favorite Movie 1" class="movie-poster">
+                            <div class="movie-card-info">
+                                <h4>Favorite Movie 1</h4>
+                                <p class="movie-price">$0.50</p>
+                            </div>
+                        </div>
+                        <div class="movie-card" onclick="location.href='movie-detail.html'">
+                            <img src="asset/movie_poster/movie2.png" alt="Favorite Movie 2" class="movie-poster">
+                            <div class="movie-card-info">
+                                <h4>Favorite Movie 2</h4>
+                                <p class="movie-price">$0.50</p>
+                            </div>
+                        </div>
+                        <div class="movie-card" onclick="location.href='movie-detail.html'">
+                            <img src="asset/movie_poster/movie3.png" alt="Favorite Movie 3" class="movie-poster">
+                            <div class="movie-card-info">
+                                <h4>Favorite Movie 3</h4>
+                                <p class="movie-price">$0.50</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Watchlist Tab -->
+                <section id="watchlist" class="profile-section">
+                    <h2>My Watchlist</h2>
+                    <div class="movie-grid">
+                        <div class="movie-card" onclick="location.href='movie-detail.html'">
+                            <img src="asset/movie_poster/movie4.png" alt="Watchlist Movie 1" class="movie-poster">
+                            <div class="movie-card-info">
+                                <h4>Watchlist Movie 1</h4>
+                                <p class="movie-price">$0.50</p>
+                            </div>
+                        </div>
+                        <div class="movie-card" onclick="location.href='movie-detail.html'">
+                            <img src="asset/movie_poster/movie1.png" alt="Watchlist Movie 2" class="movie-poster">
+                            <div class="movie-card-info">
+                                <h4>Watchlist Movie 2</h4>
+                                <p class="movie-price">$0.50</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payment Methods Tab -->
+                <section id="payment" class="profile-section">
+                    <h2>Payment Methods</h2>
+                    <div class="payment-methods-list">
+                        <div class="payment-method-item">
+                            <div class="payment-method-info">
+                                <span class="card-icon" data-icon="QrCode"></span>
+                                <div>
+                                    <h4>KHQR Payment</h4>
+                                    <p>Mobile Banking</p>
+                                </div>
+                            </div>
+                            <div class="payment-method-actions">
+                                <button class="edit-btn">Edit</button>
+                                <button class="delete-btn">Delete</button>
+                            </div>
+                        </div>
+                        <button class="add-payment-btn">+ Add New Payment Method</button>
+                    </div>
+                </section>
+
+                <!-- Watch History Tab -->
+                <section id="history" class="profile-section">
+                    <h2>Watch History</h2>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <img src="asset/movie_poster/movie2.png" alt="Movie Title 1" class="history-poster">
+                            <div class="history-info">
+                                <h4>Movie Title 1</h4>
+                                <p>Watched on: January 15, 2024</p>
+                                <p>Progress: 85%</p>
+                            </div>
+                            <button class="continue-btn">Continue Watching</button>
+                        </div>
+                        <div class="history-item">
+                            <img src="asset/movie_poster/movie3.png" alt="Movie Title 2" class="history-poster">
+                            <div class="history-info">
+                                <h4>Movie Title 2</h4>
+                                <p>Watched on: January 10, 2024</p>
+                                <p>Progress: 100%</p>
+                            </div>
+                            <button class="watch-again-btn">Watch Again</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Tab -->
+                <section id="settings" class="profile-section">
+                    <h2>Settings</h2>
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Email Notifications</h4>
+                                <p>Receive email updates about new movies</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Push Notifications</h4>
+                                <p>Receive push notifications on your device</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Auto-play Next</h4>
+                                <p>Automatically play next movie in series</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Video Quality</h4>
+                                <p>Default video quality for playback</p>
+                            </div>
+                            <select class="setting-select">
+                                <option>Auto</option>
+                                <option>1080p</option>
+                                <option>720p</option>
+                                <option>480p</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Language</h4>
+                                <p>Preferred language for interface</p>
+                            </div>
+                            <select class="setting-select">
+                                <option>English</option>
+                                <option>Spanish</option>
+                                <option>French</option>
+                                <option>German</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="danger-zone">
+                        <h3>Danger Zone</h3>
+                        <button class="danger-btn">Delete Account</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 DramaWeb. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            if (!UserStorage.isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const currentUser = UserStorage.getCurrentUser();
+            const userId = currentUser.id;
+            
+            // Load user profile data
+            loadUserProfile(userId);
+            loadFavorites(userId);
+            loadPurchases(userId);
+            loadWatchHistory(userId);
+            loadWatchlist(userId);
+            
+            // Icon rendering
+            const logo = document.querySelector('.logo[data-icon]');
+            if (logo) {
+                const iconName = logo.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                logo.innerHTML = '<span class="icon">' + iconSvg + '</span> ' + logo.textContent.trim();
+            }
+            
+            const avatar = document.querySelector('.profile-avatar-large[data-icon]');
+            if (avatar) {
+                const iconName = avatar.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                avatar.innerHTML = iconSvg;
+            }
+            
+            const cardIcon = document.querySelector('.card-icon[data-icon]');
+            if (cardIcon) {
+                const iconName = cardIcon.getAttribute('data-icon');
+                const iconSvg = renderIcon(iconName);
+                cardIcon.innerHTML = iconSvg;
+            }
+            
+            // Profile form submission
+            const profileForm = document.querySelector('#account .profile-form');
+            if (profileForm) {
+                profileForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    saveProfile(userId);
+                });
+            }
+            
+            // Password change form
+            const passwordForm = document.querySelector('.password-section form');
+            if (passwordForm) {
+                passwordForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    changePassword(userId);
+                });
+            }
+            
+            // Logout functionality
+            const logoutBtn = document.querySelector('.logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    UserStorage.logout();
+                    window.location.href = 'login.html';
+                });
+            }
+        });
+        
+        function loadUserProfile(userId) {
+            const user = UserStorage.getCurrentUser();
+            if (user) {
+                // Update header
+                document.querySelector('.profile-info-header h1').textContent = user.name || 'User';
+                document.querySelector('.profile-email').textContent = user.email || '';
+                
+                const memberDate = new Date(user.createdAt);
+                document.querySelector('.profile-member-since').textContent = 
+                    'Member since ' + memberDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+                
+                // Update form fields
+                const fullnameInput = document.getElementById('fullname');
+                const emailInput = document.getElementById('email');
+                const phoneInput = document.getElementById('phone');
+                const birthdateInput = document.getElementById('birthdate');
+                
+                if (fullnameInput) fullnameInput.value = user.name || '';
+                if (emailInput) emailInput.value = user.email || '';
+                if (phoneInput) phoneInput.value = user.profile?.phone || '';
+                if (birthdateInput) birthdateInput.value = user.profile?.birthdate || '';
+                
+                if (user.profile?.gender) {
+                    const genderRadio = document.querySelector(`input[name="gender"][value="${user.profile.gender}"]`);
+                    if (genderRadio) genderRadio.checked = true;
+                }
+            }
+        }
+        
+        function saveProfile(userId) {
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const birthdate = document.getElementById('birthdate').value;
+            const gender = document.querySelector('input[name="gender"]:checked')?.value;
+            
+            const profileData = {
+                name: fullname,
+                email: email,
+                profile: {
+                    phone: phone,
+                    birthdate: birthdate,
+                    gender: gender
+                }
+            };
+            
+            const result = UserStorage.updateProfile(userId, profileData);
+            if (result.success) {
+                Modal.success('Profile updated successfully!', 'Success');
+                loadUserProfile(userId);
+            }
+        }
+        
+        function changePassword(userId) {
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-new-password').value;
+            
+            if (newPassword !== confirmPassword) {
+                Modal.error('New passwords do not match', 'Password Error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                Modal.error('Password must be at least 6 characters', 'Password Error');
+                return;
+            }
+            
+            // Get user from storage to verify current password
+            const users = UserStorage.getAllUsers();
+            const user = users.find(u => u.id === userId);
+            
+            if (user && user.password === currentPassword) {
+                const result = UserStorage.updateProfile(userId, { password: newPassword });
+                if (result.success) {
+                    Modal.success('Password updated successfully!', 'Success');
+                    document.getElementById('current-password').value = '';
+                    document.getElementById('new-password').value = '';
+                    document.getElementById('confirm-new-password').value = '';
+                }
+            } else {
+                Modal.error('Current password is incorrect', 'Password Error');
+            }
+        }
+        
+        function loadFavorites(userId) {
+            const favorites = FavoritesStorage.getUserFavorites(userId);
+            const favoritesSection = document.querySelector('#favorites .movie-grid');
+            
+            if (favorites.length === 0) {
+                favoritesSection.innerHTML = '<p style="color: #999; text-align: center; padding: 2rem;">No favorites yet</p>';
+                return;
+            }
+            
+            favoritesSection.innerHTML = favorites.map(movie => `
+                <div class="movie-card" onclick="location.href='movie-detail.html?id=${movie.id}'">
+                    <img src="${movie.poster || 'asset/movie_poster/movie1.png'}" alt="${movie.title}" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>${movie.title || 'Movie Title'}</h4>
+                        <p class="movie-price">$${movie.price || '0.50'}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function loadPurchases(userId) {
+            const purchases = PurchasesStorage.getUserPurchases(userId);
+            const purchasesSection = document.querySelector('#purchases .purchases-list');
+            
+            if (purchases.length === 0) {
+                purchasesSection.innerHTML = '<p style="color: #999; text-align: center; padding: 2rem;">No purchases yet</p>';
+                return;
+            }
+            
+            purchasesSection.innerHTML = purchases.map(purchase => {
+                const purchaseDate = new Date(purchase.purchasedAt);
+                return `
+                    <div class="purchase-item">
+                        <img src="${purchase.poster || 'asset/movie_poster/movie1.png'}" alt="${purchase.title}" class="purchase-poster">
+                        <div class="purchase-info">
+                            <h4>${purchase.title || 'Movie Title'}</h4>
+                            <p>Purchased on: ${purchaseDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+                            <p>Amount: $${purchase.amount || '0.50'}</p>
+                        </div>
+                        <div class="purchase-actions">
+                            <button class="watch-btn-small" onclick="location.href='watch.html?movie=${purchase.movieId}'">Watch</button>
+                            <button class="download-btn">Download</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function loadWatchHistory(userId) {
+            const history = WatchHistoryStorage.getUserHistory(userId);
+            const historySection = document.querySelector('#history .history-list');
+            
+            if (history.length === 0) {
+                historySection.innerHTML = '<p style="color: #999; text-align: center; padding: 2rem;">No watch history yet</p>';
+                return;
+            }
+            
+            historySection.innerHTML = history.map(item => {
+                const watchDate = new Date(item.lastWatched);
+                const progress = Math.round(item.progress || 0);
+                return `
+                    <div class="history-item">
+                        <img src="${item.poster || 'asset/movie_poster/movie1.png'}" alt="${item.title}" class="history-poster">
+                        <div class="history-info">
+                            <h4>${item.title || 'Movie Title'}</h4>
+                            <p>Watched on: ${watchDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+                            <p>Progress: ${progress}%</p>
+                        </div>
+                        <button class="continue-btn" onclick="location.href='watch.html?movie=${item.movieId}'">Continue Watching</button>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function loadWatchlist(userId) {
+            const watchlist = WatchlistStorage.getUserWatchlist(userId);
+            const watchlistSection = document.querySelector('#watchlist .movie-grid');
+            
+            if (watchlist.length === 0) {
+                watchlistSection.innerHTML = '<p style="color: #999; text-align: center; padding: 2rem;">No movies in watchlist yet</p>';
+                return;
+            }
+            
+            watchlistSection.innerHTML = watchlist.map(movie => `
+                <div class="movie-card" onclick="location.href='movie-detail.html?id=${movie.id}'">
+                    <img src="${movie.poster || 'asset/movie_poster/movie1.png'}" alt="${movie.title}" class="movie-poster">
+                    <div class="movie-card-info">
+                        <h4>${movie.title || 'Movie Title'}</h4>
+                        <p class="movie-price">$${movie.price || '0.50'}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
+
